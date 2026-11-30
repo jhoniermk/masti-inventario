@@ -1,0 +1,35 @@
+{
+  "name": "MASTI – Campos",
+  "nameLocale": {
+    "es": "MASTI – Diseñador de Campos"
+  },
+  "guid": "asc.{4D415354-4900-0002-0000-4D41535449FF}",
+  "version": "1.0.0",
+  "baseUrl": "",
+  "variations": [
+    {
+      "description": "Convierte selecciones de texto en campos de plantilla MASTI con identificadores OOXML.",
+      "descriptionLocale": {
+        "es": "Convierte selecciones de texto en campos de plantilla MASTI con identificadores OOXML."
+      },
+      "url": "index.html?v=3",
+      "icons": ["icon.svg"],
+      "icons2": [
+        {
+          "style": "light",
+          "100%": { "normal": "icon.svg" }
+        }
+      ],
+      "isViewer": false,
+      "EditorsSupport": ["word"],
+      "isVisual": true,
+      "isModal": false,
+      "isInsideMode": true,
+      "initDataType": "none",
+      "initData": "",
+      "events": [],
+      "buttons": [],
+      "size": [340, 700]
+    }
+  ]
+}

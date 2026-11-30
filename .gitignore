@@ -1,0 +1,33 @@
+# Dependencias (se instalan en producción con composer install)
+/vendor/
+
+# Documentos generados (reproducibles con scripts/generar_*.php) y caché de LibreOffice
+/storage/docs/generados/
+/storage/lo_profile/
+
+# Respaldos internos de desarrollo (correcciones puntuales de codificación)
+/database/_respaldo_codificacion_20261106/
+
+# Archivos temporales de reportes
+/temp/*.xlsx
+/temp/*.pdf
+
+# Variables de entorno locales
+.env
+.env.local
+
+# Logs
+*.log
+/logs/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Caché de PHP
+*.cache

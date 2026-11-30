@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MASTI Campos</title>
+<style>
+:root {
+  --primary:#0969EB; --primary-dk:#0553BE;
+  --text:#102746; --muted:#6B7B8D;
+  --border:#DDE3EA; --surface:#FFFFFF; --bg:#F0F4F8;
+  --danger:#DC2626; --success:#059669;
+  --r:7px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:13px;overflow:hidden}
+
+/* ── Layout ── */
+.plugin-wrap{display:flex;flex-direction:column;height:100vh}
+.plugin-head{background:#132A40;color:#fff;padding:.55rem .75rem;display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.head-logo{width:24px;height:24px;background:var(--primary);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.head-t{font-size:.77rem;font-weight:700;line-height:1.1}
+.head-s{font-size:.63rem;color:#7CB4DD}
+.plugin-body{flex:1;overflow-y:auto;padding:.65rem;display:flex;flex-direction:column;gap:.45rem}
+
+/* ── Flash ── */
+.msg-bar{padding:.45rem .7rem;border-radius:var(--r);font-size:.76rem;font-weight:600;display:none}
+.msg-ok  {background:#D1FAE5;color:#065F46}
+.msg-warn{background:#FEF3C7;color:#92400E}
+.msg-error{background:#FEE2E2;color:#991B1B}
+
+/* ── Botones (coincide con plugin.js) ── */
+.btn-masti{width:100%;display:flex;align-items:center;justify-content:center;gap:.3rem;padding:.52rem;border:none;border-radius:var(--r);font-size:.78rem;font-weight:600;cursor:pointer;transition:background .13s;margin-bottom:.3rem}
+.btn-masti-primary{background:var(--primary);color:#fff}
+.btn-masti-primary:hover{background:var(--primary-dk)}
+.btn-masti-sec{background:var(--border);color:var(--text)}
+.btn-masti-sec:hover{background:#C8D0DB}
+.btn-icon{background:none;border:none;cursor:pointer;font-size:.75rem;color:var(--muted);padding:.18rem .28rem;border-radius:4px;transition:background .12s}
+.btn-icon:hover{background:var(--border);color:var(--text)}
+.btn-del:hover{color:var(--danger)}
+
+/* ── Sección ── */
+.section-title{font-size:.67rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:.35rem 0 .15rem}
+
+/* ── Campos ── */
+.field-item{display:flex;align-items:center;gap:.45rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:.42rem .5rem;margin-bottom:.3rem;transition:border-color .15s}
+.field-item-active{border-color:var(--primary);background:#EFF6FF}
+.field-color-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.field-info{flex:1;min-width:0}
+.field-label{font-weight:600;font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field-meta{font-size:.65rem;color:var(--muted)}
+.field-actions{display:flex;gap:.1rem}
+
+/* ── Empty ── */
+.empty-state{text-align:center;color:var(--muted);padding:1.2rem .5rem}
+.empty-state .ico{font-size:1.6rem;display:block;margin-bottom:.35rem}
+.empty-state p{font-size:.76rem;line-height:1.5}
+
+/* ── No-template ── */
+.no-tmpl{text-align:center;color:var(--muted);padding:2rem 1rem}
+.no-tmpl .ico{font-size:1.8rem;display:block;margin-bottom:.4rem}
+.no-tmpl p{font-size:.78rem;line-height:1.6}
+
+/* ── Formulario ── */
+.form-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:.4rem;border-bottom:1px solid var(--border);margin-bottom:.45rem;font-size:.8rem}
+.selected-text-preview{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:var(--r);padding:.38rem .55rem;font-size:.73rem;color:#1D4ED8;font-style:italic;word-break:break-word;max-height:55px;overflow:hidden;margin-bottom:.45rem}
+.field-group{display:flex;flex-direction:column;gap:.18rem;margin-bottom:.35rem}
+.field-group label{font-size:.7rem;font-weight:600;color:var(--muted)}
+.field-group-inline{flex-direction:row;align-items:center;gap:.4rem}
+.field-group-inline label{font-weight:500;color:var(--text);font-size:.78rem}
+.masti-input{border:1px solid var(--border);border-radius:var(--r);padding:.38rem .5rem;font-size:.76rem;background:var(--surface);color:var(--text);width:100%;outline:none;transition:border-color .15s}
+.masti-input:focus{border-color:var(--primary)}
+.hint{font-size:.63rem;color:var(--muted)}
+.color-row{display:flex;gap:.38rem;flex-wrap:wrap;padding:.28rem 0}
+.color-chip{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2.5px solid transparent;transition:transform .12s,border-color .12s;flex-shrink:0;display:inline-block}
+.color-chip:hover{transform:scale(1.15)}
+.color-chip.selected{border-color:#102746;transform:scale(1.08)}
+.color-label{font-size:.65rem;color:var(--muted)}
+.form-actions{display:flex;flex-direction:column;gap:.32rem;padding-top:.4rem}
+</style>
+<link rel="stylesheet" href="theme.css?v=1">
+</head>
+<body>
+<div class="plugin-wrap">
+  <!-- Cabecera fija -->
+  <div class="plugin-head">
+    <div class="head-logo">✦</div>
+    <div>
+      <div class="head-t">MASTI – Campos</div>
+      <div class="head-s">Diseñador de plantillas documentales</div>
+    </div>
+  </div>
+
+  <!-- Zona dinámica gestionada por plugin.js -->
+  <div class="plugin-body">
+    <div id="msg-bar" class="msg-bar"></div>
+    <div id="plugin-root">
+      <div class="empty-state"><span class="ico">⏳</span><p>Iniciando…</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- SDK de ONLYOFFICE Plugins v1 (ruta relativa dentro del servidor de documentos) -->
+<script src="../v1/plugins.js?v=3"></script>
+<script src="../v1/plugins-ui.js?v=3"></script>
+<script src="plugin.js?v=3"></script>
+</body>
+</html>

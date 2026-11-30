@@ -1,0 +1,11 @@
+# Permite que ONLYOFFICE (puerto 8888) acceda a los recursos del plugin desde Apache (puerto 80)
+<IfModule mod_headers.c>
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type"
+</IfModule>
+
+<FilesMatch "\.(json|js|html|svg|png)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>

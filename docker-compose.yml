@@ -1,0 +1,35 @@
+version: "3.8"
+
+# MASTI – ONLYOFFICE Document Server
+# Iniciar:  docker compose up -d
+# Detener:  docker compose stop
+# Puerto:   http://localhost:8888
+
+services:
+  onlyoffice:
+    image: onlyoffice/documentserver
+    container_name: onlyoffice-masti
+    restart: unless-stopped
+    ports:
+      - "8888:80"
+    environment:
+      - JWT_ENABLED=false
+      - SECURE_LINK_SECRET=NZ4qjcBEAQIKzymeeH9Q
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./docker/onlyoffice-local.json:/etc/onlyoffice/documentserver/local.json:ro
+      - oo_data:/var/www/onlyoffice/Data
+      - oo_log:/var/log/onlyoffice
+      - oo_db:/var/lib/postgresql
+      - oo_rabbitmq:/var/lib/rabbitmq
+      - oo_redis:/var/lib/redis
+      - oo_fonts:/usr/share/fonts/truetype/custom
+
+volumes:
+  oo_data:
+  oo_log:
+  oo_db:
+  oo_rabbitmq:
+  oo_redis:
+  oo_fonts:

@@ -1,0 +1,20 @@
+/* Identidad MASTI para el panel de campos de ONLYOFFICE. */
+:root { --primary:#007d36;--primary-dk:#006229;--text:#173d2a;--muted:#64786a;--border:#d6e5da;--surface:#fff;--bg:#f5f9f6;--r:10px; }
+html,body { font-size:15px; }
+.plugin-head { background:linear-gradient(115deg,#006c37,#00482f);padding:14px 12px;gap:9px; }
+.head-logo { background:#ffffff18;border:1px solid #ffffff45;border-radius:9px;width:32px;height:32px;font-size:18px; }
+.head-t { font-size:.9rem; }.head-s { color:#d0e8d9;font-size:.75rem;margin-top:3px; }
+.plugin-body { padding:12px;gap:9px; }
+.section-title { padding:10px 9px;background:#e9f4ed;border-radius:8px;color:#235b38;font-size:.8rem;text-transform:none;letter-spacing:0; }
+.btn-masti { padding:11px;font-size:.875rem;border-radius:9px; }
+.btn-masti-primary { background:linear-gradient(120deg,#008539,#00652c);box-shadow:0 3px 6px #12412a16; }
+.btn-masti-sec { background:#eaf4ed;color:#175b30;border:1px solid #bfd8c7; }
+.field-item { padding:10px 8px;box-shadow:0 2px 4px #153b2507; }
+.field-item-active { border-color:#00843a;background:#edf8f0; }
+.field-label { font-size:.875rem; }.field-meta,.hint,.color-label { font-size:.75rem; }
+.btn-icon { min-width:28px;min-height:30px;font-size:.875rem; }
+.selected-text-preview { border-color:#bfdec9;background:#edf7f0;color:#24683d;font-size:.8rem; }
+.field-group label { font-size:.8rem;color:#40664d; }.masti-input { padding:9px;font-size:.875rem; }.field-group-inline label { font-size:.875rem; }
+.form-header { font-size:.95rem;padding-bottom:10px; }.empty-state p,.no-tmpl p { font-size:.875rem; }
+:is(button,input,select):focus-visible { outline:3px solid #79bc8f;outline-offset:2px; }
+@media(prefers-reduced-motion:reduce){*{transition:none!important;}}
