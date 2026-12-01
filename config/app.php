@@ -60,6 +60,6 @@ if (isset($_GET['staff_id']) && ctype_digit((string)$_GET['staff_id'])) {
 // El inventario solo es accesible a través de osTicket: sin una identidad de
 // agente válida en la sesión, se redirige al login del panel de osTicket.
 if (empty($_SESSION['staff_id'])) {
-    header('Location: /osticket/scp/login.php');
+    header('Location: ' . OSTICKET_URL . 'scp/login.php');
     exit;
 }

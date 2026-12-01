@@ -100,4 +100,35 @@ database/       Esquema y migraciones SQL
 
 ## Despliegue
 
-El proyecto incluye `railway.json` y `nixpacks.toml` para desplegarse en [Railway](https://railway.app) (PHP 8.2 + Apache vía Nixpacks). Para otros hostings con cPanel/LAMP tradicional, basta con subir el código, instalar las dependencias con `composer install --no-dev` e importar `masti_inventario.sql`.
+### Railway (hosting en vivo)
+
+El proyecto incluye un `Dockerfile` (imagen base `php:8.2-apache`, con `pdo_mysql`, `mbstring`, `gd`, `zip`, `xml`, `curl`, `intl`, `fileinfo` y `mod_rewrite` habilitado) y un `railway.json` que le indica a [Railway](https://railway.app) que use ese Dockerfile como builder.
+
+> Un intento anterior usó `nixpacks.toml` para instalar Apache vía Nix, pero el paquete `apache2` no existe con ese nombre en nixpkgs y el enfoque asumía una estructura Debian (`a2enmod`, `/etc/apache2/sites-enabled`) que Nixpacks no provee. Se reemplazó por el Dockerfile, que es el método soportado de forma nativa y estándar.
+
+Pasos para desplegar (proyecto nuevo en Railway):
+
+1. **Crear el proyecto** → "GitHub Repository" → autorizar la GitHub App de Railway si es la primera vez → seleccionar `jhoniermk/masti-inventario`. Railway detecta el `Dockerfile` y construye la imagen automáticamente.
+2. **Agregar una base de datos MySQL** al mismo proyecto (botón "Add" → "Database" → "MySQL"). Railway la provisiona y expone sus credenciales como variables (`MYSQLHOST`, `MYSQLPORT`, `MYSQLUSER`, `MYSQLPASSWORD`, `MYSQLDATABASE`).
+3. **Variables de entorno** del servicio `masti-inventario` (pestaña *Variables*), referenciando las del servicio MySQL con la sintaxis `${{NombreDelServicioMySQL.VARIABLE}}`:
+
+   | Variable | Valor |
+   |---|---|
+   | `DB_HOST` | `${{MySQL.MYSQLHOST}}` |
+   | `DB_NAME` | `masti_inventario` |
+   | `DB_USER` | `${{MySQL.MYSQLUSER}}` |
+   | `DB_PASS` | `${{MySQL.MYSQLPASSWORD}}` |
+   | `BASE_URL` | `/` (en producción se sirve desde la raíz del dominio, no desde `/masti-inventario/`) |
+   | `OSTICKET_URL` | URL pública del servicio de osTicket en Railway (p. ej. `https://osticket-utch-production.up.railway.app/`) |
+   | `APP_ENV` | `production` |
+
+   > MASTI usa la **misma** conexión (`DB_HOST`/`DB_USER`/`DB_PASS`) para su propia base de datos (`DB_NAME`) y para la base `osticket` (nombre fijo, ver `getPDOOsTicket()` en `config/database.php`). Por eso ambas bases deben existir en la **misma** instancia MySQL, y el usuario de MySQL debe tener permisos sobre las dos.
+4. **Importar los datos**: con el cliente de MySQL (o `railway connect mysql` / un túnel) importar `masti_inventario.sql` en la base `masti_inventario`, y el `.sql` de osTicket en la base `osticket`, ambas en la misma instancia provisionada en el paso 2.
+5. **Generar un dominio público**: *Settings → Networking → Generate Domain* en el servicio `masti-inventario` (y de igual forma en el servicio de osTicket, ver más abajo).
+6. **Desplegar osTicket como segundo servicio** del mismo proyecto Railway, repitiendo el paso 1 con el repositorio `jhoniermk/osticket-utch`, apuntando su propio `include/ost-config.php` (variables `DBHOST`/`DBUSER`/`DBPASS`) a la **misma** base de datos MySQL del paso 2 (base `osticket`).
+
+Corrección aplicada para este despliegue multi-dominio: `config/app.php` redirigía al login de osTicket con una ruta relativa fija (`/osticket/scp/login.php`), válida solo cuando ambas apps comparten dominio (XAMPP local). Ahora usa la constante `OSTICKET_URL`, para funcionar también cuando cada servicio tiene su propio dominio en Railway.
+
+### Otros hostings (cPanel / LAMP tradicional)
+
+Basta con subir el código, instalar las dependencias con `composer install --no-dev` e importar `masti_inventario.sql`; el `Dockerfile` no es necesario en ese caso.
